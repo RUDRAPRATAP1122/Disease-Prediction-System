@@ -1,0 +1,104 @@
+{% extends "parent.html" %}
+{% block body %}
+<h2 style="color:blue;text-align: center;">Disease Prediction</h2>
+{% if res %}
+   <h3 style="color:crimson;text-align:center">predict disease : {{res}}</h3>
+   {% endif %}
+<form class="form-group" method="post">
+    {% csrf_token %}
+  <table class="table table-border" style="width:80%; margin: auto;">
+    <tbody>
+       <tr>
+         <td>fever </td>
+         <td>
+            <select  class="form-select" name="fever">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+
+            </select>
+         </td>
+         <td>headache</td>
+          <td>
+            <select  class="form-select" name="headache" >
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+          </td>
+          
+       </tr>
+       <tr>
+        <td>nausea</td>
+        <td>
+            <select class="form-select" name="nausea">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+        <td>vomitting</td>
+        <td>
+            <select class="form-select" name="vomiting" >
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+       </tr>
+       <tr>
+        <td>fatigue</td>
+        <td>
+            <select class="form-select" name="fatigue" >
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+        <td>joint pain </td>
+        <td>
+            <select class="form-select" name="joint_pain">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+       </tr>
+       <tr>
+        <td>skin rash</td>
+        <td>
+            <select class="form-select" name="skin_rash">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+        <td>cough</td>
+        <td>
+            <select class="form-select" name="cough">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+       </tr>
+       <tr>
+        <td>weight loss</td>
+        <td>
+            <select class="form-select" name="weight_loss">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+        <td>yellow eyes </td>
+        <td>
+            <select class="form-select" name="yellow_eyes">
+                <option value="0">no</option>
+                <option value="1">yes</option>
+            </select>
+        </td>
+       </tr>
+       <tr>
+        <td colspan="4">
+            <div style="margin: auto; width: fit-content;">
+                <button type="submit" class="btn btn-success">predict</button>
+            </div>
+        </td>
+       </tr>
+    </tbody>
+
+  </table>
+</form>
+{% endblock body %}
